@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Anjan Rimal — Java Backend Developer, AWS Certified Solutions Architect, M.S. Cybersecurity. Building enterprise systems that scale."/>
+  <meta property="og:title" content="Anjan Rimal — Engineer & Architect"/>
+  <meta property="og:description" content="Java Backend Developer · AWS Certified Solutions Architect · M.S. Cybersecurity Operations"/>
+  <meta property="og:image" content="assets/photo.jpg"/>
+  <meta name="theme-color" content="#f5f0e8"/>
+  <title>Anjan Rimal — Java Backend & Cloud Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="shortcut icon" href="favicon.svg"/>
+
+  <!-- Fonts: Fraunces (editorial serif display) + Cabinet Grotesk (modern sans) + Fira Code (mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,300;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div id="cur-ring"></div>
+  <div id="cur-dot"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="ld-box">
+      <svg class="ld-logo" viewBox="0 0 60 60"><text x="50%" y="58%" text-anchor="middle" fill="none" stroke="currentColor" stroke-width="1">AR</text></svg>
+      <div class="ld-progress"><div class="ld-bar"></div></div>
+      <p class="ld-label">Loading<span id="ld-pct">0</span>%</p>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header id="nav">
+    <a class="nav-brand" href="#" id="nav-logo-wrap">
+      <span class="f6-logo">
+        <span class="f6c">A</span><span class="f6c">n</span><span class="f6c">j</span><span class="f6c">a</span><span class="f6c">n</span>
+        <span class="f6sp"> </span>
+        <span class="f6c f6r">R</span><span class="f6c f6r">i</span><span class="f6c f6r">m</span><span class="f6c f6r">a</span><span class="f6c f6r">l</span>
+      </span>
+    </a>
+    <nav class="nav-menu">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </nav>
+    <a href="#contact" class="nav-cta gc-btn"><span class="gc-fill"></span><span class="gc-text">Get Connected ↗</span></a>
+    <button id="burger" class="burger" aria-label="menu"><span></span><span></span></button>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <div id="mob-nav">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact" class="mob-cta">Get Connected</a>
+  </div>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section id="hero">
+    <!-- Decorative grain overlay -->
+    <div class="grain"></div>
+
+    <div class="hero-wrap">
+      <!-- Left: Photo -->
+      <div class="hero-photo-col">
+        <div class="photo-container" id="photoTilt">
+          <img src="assets/photo.jpg" alt="Anjan Rimal" class="hero-img"/>
+          <div class="photo-overlay-text">
+            <span>B.E. Computer Engineering · M.S. Cybersecurity</span>
+          </div>
+          <!-- Corner accents -->
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+        </div>
+
+        <!-- Floating badge cards -->
+        <div class="badge-float bf-1">
+          <div class="bf-icon">☁</div>
+          <div class="bf-text">
+            <strong>AWS Certified</strong>
+            <span>Solutions Architect</span>
+          </div>
+        </div>
+        <div class="badge-float bf-2">
+          <div class="bf-icon">☕</div>
+          <div class="bf-text">
+            <strong>10,000+</strong>
+            <span>Users Served</span>
+          </div>
+        </div>
+        <div class="badge-float bf-3">
+          <div class="bf-icon">🔐</div>
+          <div class="bf-text">
+            <strong>M.S. Cybersecurity</strong>
+            <span>Webster University</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Copy -->
+      <div class="hero-copy">
+        <div class="hero-avail">
+          <span class="avail-dot"></span>
+          Available · F-1 OPT · St. Louis, MO
+        </div>
+
+        <h1 class="hero-h1">
+          <span class="h1-line" data-text="Java">Java</span>
+          <span class="h1-line italic-serif" data-text="Backend">Backend</span>
+          <span class="h1-line" data-text="Developer">Developer</span>
+        </h1>
+
+        <div class="hero-roles">
+          <div class="role-track" id="roleTrack">
+            <span>AWS Solutions Architect</span>
+            <span>Cloud Security Engineer</span>
+            <span>Computer Engineer (B.E.)</span>
+            <span>AWS Solutions Architect</span>
+          </div>
+        </div>
+
+        <p class="hero-desc">
+          5+ years building enterprise-grade Java microservices and multi-cloud AWS systems.
+          AWS Certified Solutions Architect & Cloud Practitioner. Currently pursuing
+          M.S. Cybersecurity Operations at Webster University — researching
+          insider threat detection in AWS using behavioral analytics.
+        </p>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <span class="metric-n" data-count="5">0</span><span class="metric-unit">+</span>
+            <span class="metric-l">Years Experience</span>
+          </div>
+          <div class="metric-sep"></div>
+          <div class="metric">
+            <span class="metric-n" data-count="10">0</span><span class="metric-unit">K+</span>
+            <span class="metric-l">Users Served</span>
+          </div>
+          <div class="metric-sep"></div>
+          <div class="metric">
+            <span class="metric-n" data-count="99">0</span><span class="metric-unit">.9%</span>
+            <span class="metric-l">Uptime Achieved</span>
+          </div>
+          <div class="metric-sep"></div>
+          <div class="metric">
+            <span class="metric-n" data-count="50">0</span><span class="metric-unit">%</span>
+            <span class="metric-l">MTTD Reduction</span>
+          </div>
+        </div>
+
+        <div class="hero-btns">
+          <a href="#contact" class="btn-fill"><span>Get Connected ↗</span></a>
+          <a href="#projects" class="btn-outline">View Projects</a>
+          <a href="https://linkedin.com/in/anjanrimal" target="_blank" class="btn-icon" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://github.com/AnjanRimal" target="_blank" class="btn-icon" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+
+        <div class="cert-row">
+          <div class="cert-pill">
+            <svg viewBox="0 0 20 20"><path d="M10 1l2.4 4.8L18 6.9l-4 3.9.9 5.5L10 13.8l-4.9 2.5.9-5.5-4-3.9 5.6-1.1z" fill="currentColor"/></svg>
+            AWS Solutions Architect – Associate
+          </div>
+          <div class="cert-pill">
+            <svg viewBox="0 0 20 20"><path d="M10 1l2.4 4.8L18 6.9l-4 3.9.9 5.5L10 13.8l-4.9 2.5.9-5.5-4-3.9 5.6-1.1z" fill="currentColor"/></svg>
+            AWS Cloud Practitioner
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-hint">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <div class="ticker-track">
+        <span>Java · Spring Boot · Kubernetes · AWS · CloudTrail · Athena · GuardDuty · Terraform · Docker · Kafka · MITRE ATT&CK · IAM · VPC · Python · PostgreSQL · EKS · ArgoCD · Helm · Spring Security · JWT · OAuth2 · Hibernate · JPA · Microservices ·&ensp;</span>
+        <span>Java · Spring Boot · Kubernetes · AWS · CloudTrail · Athena · GuardDuty · Terraform · Docker · Kafka · MITRE ATT&CK · IAM · VPC · Python · PostgreSQL · EKS · ArgoCD · Helm · Spring Security · JWT · OAuth2 · Hibernate · JPA · Microservices ·&ensp;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ ABOUT ══════════ -->
+  <section id="about">
+    <div class="container">
+      <div class="sec-label">01 — About Me</div>
+      <div class="about-grid">
+        <div class="about-left">
+          <h2 class="sec-heading reveal">
+            Building systems<br>that <em>scale</em> and<br>stay <em>secure</em>.
+          </h2>
+        </div>
+        <div class="about-right">
+          <p class="about-p reveal">
+            I'm Anjan Rimal — a Java Backend Developer and AWS Certified Solutions Architect based in St. Louis, Missouri. I graduated with a B.E. in Computer Engineering from Nepal College of Information Technology and am completing my M.S. in Cybersecurity Operations at Webster University's George Herbert Walker School of Business & Technology (May 2026).
+          </p>
+          <p class="about-p reveal">
+            Over 5+ years at Aarambha Infosys, I designed and shipped systems that real organizations depend on: REST APIs and microservices serving 10,000+ users, 3-tier AWS platforms with 99.9% uptime, and security pipelines that cut threat detection time in half. I don't build demos — I build production.
+          </p>
+          <p class="about-p reveal">
+            My graduate research focuses on detecting insider threats in AWS environments using CloudTrail event logs, Athena SQL analytics, GuardDuty findings, and MITRE ATT&CK framework mappings — translating academic rigor into deployable security tooling.
+          </p>
+          <div class="about-social reveal">
+            <a href="https://linkedin.com/in/anjanrimal" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/AnjanRimal" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+            <a href="mailto:anjanrimal1783@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Email
+            </a>
+            <a href="https://aarambhainfosys.com" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Aarambha Infosys
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ EXPERIENCE ══════════ -->
+  <section id="experience" class="sec-alt">
+    <div class="container">
+      <div class="sec-label">02 — Experience</div>
+      <h2 class="sec-heading reveal">Where I Built<br><em>Real Things</em></h2>
+
+      <div class="exp-grid">
+        <!-- Job 1 -->
+        <div class="exp-card reveal">
+          <div class="exp-header">
+            <div>
+              <h3 class="exp-title">Java Backend & Cloud Engineer</h3>
+              <div class="exp-company">
+                <a href="https://aarambhainfosys.com" target="_blank">Aarambha Infosys</a>
+                <span class="exp-location">· Kathmandu, Nepal</span>
+              </div>
+            </div>
+            <div class="exp-date">Jan 2021 – Jul 2024</div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-achievement">
+              <div class="ach-stat">99.9%<span>Uptime</span></div>
+              <div class="ach-stat">35%<span>Cost ↓</span></div>
+              <div class="ach-stat">50%<span>MTTD ↓</span></div>
+              <div class="ach-stat">$600<span>/mo saved</span></div>
+            </div>
+            <ul class="exp-list">
+              <li>Built RESTful APIs and microservices with Java/Spring Boot serving <strong>10,000+ users</strong>; implemented Spring Security + JWT authentication + RBAC authorization; maintained 80%+ test coverage with JUnit 5 and Mockito.</li>
+              <li>Architected a production 3-tier AWS platform: ALB + Auto Scaling Groups, RDS Multi-AZ (PostgreSQL), S3 lifecycle policies — achieving 99.9% uptime and 35% storage cost reduction. Extended to <strong>Azure AKS and GCP Cloud Run</strong> for multi-cloud workloads.</li>
+              <li>Designed segmented VPCs (public/private/isolated subnets, NAT Gateways, NACLs, WAF + Shield Standard) and enforced least-privilege IAM with Permission Boundaries, SCPs, and cross-account assume-role for CI/CD pipelines.</li>
+              <li>Centralized observability: CloudWatch dashboards/alarms, CloudTrail → S3 → Athena detection queries, GuardDuty threat intelligence — cutting <strong>MTTD by 50%</strong>. Authored Python/Boto3 automation scripts saving <strong>~$600/month</strong> in idle resources.</li>
+              <li>Containerized microservices with Docker; orchestrated on Kubernetes (EKS/AKS) with Helm charts; CI/CD via Jenkins + GitHub Actions; event streaming with Kafka; delivered E-Commerce API and Student Management System.</li>
+            </ul>
+            <div class="exp-tags">
+              <span>Java</span><span>Spring Boot</span><span>AWS</span><span>Kubernetes</span><span>Docker</span><span>Terraform</span><span>Kafka</span><span>PostgreSQL</span><span>Python/Boto3</span><span>GitHub Actions</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="exp-card reveal">
+          <div class="exp-header">
+            <div>
+              <h3 class="exp-title">Junior Java Developer</h3>
+              <div class="exp-company">
+                <a href="https://aarambhainfosys.com" target="_blank">Aarambha Infosys</a>
+                <span class="exp-location">· Kathmandu, Nepal</span>
+              </div>
+            </div>
+            <div class="exp-date">Feb 2019 – Dec 2020</div>
+          </div>
+          <div class="exp-body">
+            <ul class="exp-list">
+              <li>Developed and maintained Java/Spring MVC REST APIs for internal business applications and client-facing services.</li>
+              <li>MySQL schema design and stored procedures; supported AWS EC2/RDS/S3 migration projects from on-premise infrastructure.</li>
+              <li>Introduced Docker containerization practices; wrote JUnit unit tests across existing codebases; collaborated in Agile/Scrum sprints.</li>
+            </ul>
+            <div class="exp-tags">
+              <span>Java</span><span>Spring MVC</span><span>MySQL</span><span>AWS EC2/RDS</span><span>Docker</span><span>JUnit</span><span>Agile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ PROJECTS ══════════ -->
+  <section id="projects">
+    <div class="container">
+      <div class="sec-label">Projects</div>
+      <h2 class="sec-heading reveal">Selected<br><em>Work</em></h2>
+
+      <div class="proj-list">
+
+        <div class="proj-item reveal" data-index="01">
+          <div class="proj-meta">
+            <span class="proj-num">01</span>
+            <span class="proj-cat">Security Research</span>
+          </div>
+          <div class="proj-body">
+            <h3>Insider Threat Detection — AWS Native Pipeline</h3>
+            <p>Research project architecting a complete behavioral analytics detection pipeline for insider threats in AWS environments. Ingests CloudTrail event logs → S3 → Athena SQL detection queries, correlates GuardDuty findings, and maps detected behaviors to MITRE ATT&CK tactics and techniques. Covers 5 real-world attack scenarios: privilege escalation via IAM role chaining, unauthorized S3 exfiltration, credential abuse, lateral movement through cross-account assume-role, and supply chain compromise via compromised Lambda functions.</p>
+            <div class="proj-details">
+              <div class="proj-detail-item">
+                <span class="pd-label">Detection Coverage</span>
+                <span class="pd-val">5 MITRE ATT&CK scenarios</span>
+              </div>
+              <div class="proj-detail-item">
+                <span class="pd-label">Stack</span>
+                <span class="pd-val">CloudTrail → S3 → Athena → GuardDuty → SNS</span>
+              </div>
+              <div class="proj-detail-item">
+                <span class="pd-label">Framework</span>
+                <span class="pd-val">MITRE ATT&CK for Cloud</span>
+              </div>
+            </div>
+            <div class="proj-tags"><span>CloudTrail</span><span>Athena</span><span>GuardDuty</span><span>MITRE ATT&CK</span><span>IAM</span><span>Python</span><span>Security Hub</span></div>
+          </div>
+        </div>
+
+        <div class="proj-item reveal" data-index="02">
+          <div class="proj-meta">
+            <span class="proj-num">02</span>
+            <span class="proj-cat">Cloud Architecture</span>
+          </div>
+          <div class="proj-body">
+            <h3>3-Tier AWS Production Platform</h3>
+            <p>Designed and deployed a production-grade 3-tier AWS architecture serving 10,000+ concurrent users. Frontend via CloudFront CDN, application layer with ALB + Auto Scaling Groups (EC2 Launch Templates with mixed On-Demand/Spot instances), database layer with RDS Multi-AZ PostgreSQL and ElastiCache Redis for session caching. VPC with public/private/isolated subnet design, NAT Gateways, VPC Flow Logs, WAF + Shield Standard for DDoS protection, KMS encryption at rest. Achieved 99.9% uptime SLA and 35% cost reduction through S3 Intelligent-Tiering and EC2 rightsizing automation.</p>
+            <div class="proj-details">
+              <div class="proj-detail-item">
+                <span class="pd-label">Users</span>
+                <span class="pd-val">10,000+ concurrent</span>
+              </div>
+              <div class="proj-detail-item">
+                <span class="pd-label">Uptime</span>
+                <span class="pd-val">99.9% SLA achieved</span>
+              </div>
+              <div class="proj-detail-item">
+                <span class="pd-label">Cost Savings</span>
+                <span class="pd-val">35% + $600/mo automation</span>
+              </div>
+            </div>
+            <div class="proj-tags"><span>AWS EC2</span><span>ALB</span><span>Auto Scaling</span><span>RDS Multi-AZ</span><span>ElastiCache</span><span>WAF</span><span>CloudFront</span><span>KMS</span><span>Terraform</span></div>
+          </div>
+        </div>
+
+        <div class="proj-item reveal" data-index="03">
+          <div class="proj-meta">
+            <span class="proj-num">03</span>
+            <span class="proj-cat">Backend · Microservices</span>
+          </div>
+          <div class="proj-body">
+            <h3>E-Commerce Microservices Platform</h3>
+            <p>Event-driven microservices backend with Product, Order, Notification, and User services. Each service independently deployable with its own PostgreSQL/MySQL schema. Inter-service communication via Kafka event streaming and Eureka service discovery. API Gateway for rate limiting and routing. Spring Security + JWT + OAuth2 for auth. Deployed to AWS EKS using Helm charts via GitHub Actions CI/CD pipeline with ArgoCD GitOps. 80%+ test coverage enforced at pipeline level.</p>
+            <div class="proj-details">
+              <div class="proj-detail-item">
+                <span class="pd-label">Architecture</span>
+                <span class="pd-val">Event-driven microservices</span>
+              </div>
+              <div class="proj-detail-item">
+                <span class="pd-label">Test Coverage</span>
+                <span class="pd-val">80%+ enforced in CI</span>
+              </div>
+            </div>
+            <div class="proj-tags"><span>Spring Boot</span><span>Kafka</span><span>Docker</span><span>Kubernetes/EKS</span><span>Helm</span><span>ArgoCD</span><span>JWT</span><span>GitHub Actions</span></div>
+            <a href="https://github.com/AnjanRimal" target="_blank" class="proj-link">View on GitHub →</a>
+          </div>
+        </div>
+
+        <div class="proj-item reveal" data-index="04">
+          <div class="proj-meta">
+            <span class="proj-num">04</span>
+            <span class="proj-cat">Multi-Cloud · IaC</span>
+          </div>
+          <div class="proj-body">
+            <h3>Multi-Cloud Security & IAM Framework</h3>
+            <p>Cross-cloud identity federation and security posture across AWS, Azure, and GCP. AWS side: IAM Permission Boundaries, SCPs across OUs, cross-account assume-role for CI/CD with minimal privileges. Azure: Azure AD integration, AKS RBAC policies, Azure DevOps service principal management. GCP: Cloud Run IAM bindings, GKE workload identity. Terraform modules for all three clouds. CloudWatch + CloudTrail + X-Ray unified observability. Python/Boto3 lambda functions for automated compliance drift detection.</p>
+            <div class="proj-details">
+              <div class="proj-detail-item">
+                <span class="pd-label">Clouds</span>
+                <span class="pd-val">AWS + Azure + GCP</span>
+              </div>
+              <div class="proj-detail-item">
+                <span class="pd-label">IaC</span>
+                <span class="pd-val">Terraform (modules, remote state)</span>
+              </div>
+            </div>
+            <div class="proj-tags"><span>AWS IAM</span><span>Azure AD</span><span>GCP IAM</span><span>Terraform</span><span>Ansible</span><span>Python/Boto3</span><span>CloudFormation</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SKILLS ══════════ -->
+  <section id="skills" class="sec-alt">
+    <div class="container">
+      <div class="sec-label">Technical Skills</div>
+      <h2 class="sec-heading reveal">Full Stack<br><em>Depth</em></h2>
+
+      <div class="skills-wrap">
+
+        <div class="skill-category reveal">
+          <div class="sk-header">
+            <div class="sk-icon">☕</div>
+            <h3>Java Backend</h3>
+          </div>
+          <div class="sk-items">
+            <div class="sk-item expert"><span>Java</span><div class="sk-bar"><div style="width:95%"></div></div><span class="sk-lvl">Expert</span></div>
+            <div class="sk-item expert"><span>Spring Boot</span><div class="sk-bar"><div style="width:95%"></div></div><span class="sk-lvl">Expert</span></div>
+            <div class="sk-item expert"><span>Spring Security</span><div class="sk-bar"><div style="width:90%"></div></div><span class="sk-lvl">Expert</span></div>
+            <div class="sk-item expert"><span>Spring Cloud</span><div class="sk-bar"><div style="width:88%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>Hibernate / JPA</span><div class="sk-bar"><div style="width:90%"></div></div><span class="sk-lvl">Expert</span></div>
+            <div class="sk-item"><span>JWT / OAuth2</span><div class="sk-bar"><div style="width:88%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>REST APIs</span><div class="sk-bar"><div style="width:95%"></div></div><span class="sk-lvl">Expert</span></div>
+            <div class="sk-item"><span>Microservices</span><div class="sk-bar"><div style="width:90%"></div></div><span class="sk-lvl">Expert</span></div>
+            <div class="sk-item"><span>JUnit 5 / Mockito</span><div class="sk-bar"><div style="width:88%"></div></div><span class="sk-lvl">Advanced</span></div>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <div class="sk-header">
+            <div class="sk-icon">☁</div>
+            <h3>AWS Cloud</h3>
+          </div>
+          <div class="sk-items">
+            <div class="sk-item"><span>EC2 / ASG / Launch Templates</span><div class="sk-bar"><div style="width:92%"></div></div><span class="sk-lvl">Expert</span></div>
+            <div class="sk-item"><span>VPC / Subnets / NAT / NACLs</span><div class="sk-bar"><div style="width:92%"></div></div><span class="sk-lvl">Expert</span></div>
+            <div class="sk-item"><span>IAM / SCPs / Permission Boundaries</span><div class="sk-bar"><div style="width:90%"></div></div><span class="sk-lvl">Expert</span></div>
+            <div class="sk-item"><span>RDS Multi-AZ / Aurora</span><div class="sk-bar"><div style="width:88%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>Lambda / ECS / EKS</span><div class="sk-bar"><div style="width:85%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>CloudTrail / Athena / GuardDuty</span><div class="sk-bar"><div style="width:88%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>CloudFront / Route 53 / ALB</span><div class="sk-bar"><div style="width:88%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>CloudFormation / CDK / Terraform</span><div class="sk-bar"><div style="width:85%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>WAF + Shield / KMS / Secrets Manager</span><div class="sk-bar"><div style="width:82%"></div></div><span class="sk-lvl">Advanced</span></div>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <div class="sk-header">
+            <div class="sk-icon">🔐</div>
+            <h3>Security & Observability</h3>
+          </div>
+          <div class="sk-items">
+            <div class="sk-item"><span>MITRE ATT&CK Framework</span><div class="sk-bar"><div style="width:85%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>Insider Threat Detection</span><div class="sk-bar"><div style="width:85%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>GuardDuty / Security Hub</span><div class="sk-bar"><div style="width:82%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>OWASP Top 10</span><div class="sk-bar"><div style="width:80%"></div></div><span class="sk-lvl">Proficient</span></div>
+            <div class="sk-item"><span>CloudWatch / X-Ray / SNS</span><div class="sk-bar"><div style="width:88%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>Encryption / PKI / KMS</span><div class="sk-bar"><div style="width:78%"></div></div><span class="sk-lvl">Proficient</span></div>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <div class="sk-header">
+            <div class="sk-icon">🐳</div>
+            <h3>DevOps & IaC</h3>
+          </div>
+          <div class="sk-items">
+            <div class="sk-item"><span>Docker</span><div class="sk-bar"><div style="width:92%"></div></div><span class="sk-lvl">Expert</span></div>
+            <div class="sk-item"><span>Kubernetes / EKS / Helm</span><div class="sk-bar"><div style="width:88%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>Terraform</span><div class="sk-bar"><div style="width:85%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>GitHub Actions / Jenkins</span><div class="sk-bar"><div style="width:90%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>ArgoCD / GitLab CI</span><div class="sk-bar"><div style="width:82%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>Kafka / Event-Driven</span><div class="sk-bar"><div style="width:85%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>Ansible / CloudFormation</span><div class="sk-bar"><div style="width:80%"></div></div><span class="sk-lvl">Proficient</span></div>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <div class="sk-header">
+            <div class="sk-icon">🗄</div>
+            <h3>Databases</h3>
+          </div>
+          <div class="sk-items">
+            <div class="sk-item"><span>PostgreSQL</span><div class="sk-bar"><div style="width:90%"></div></div><span class="sk-lvl">Expert</span></div>
+            <div class="sk-item"><span>MySQL / Oracle SQL</span><div class="sk-bar"><div style="width:88%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>DynamoDB</span><div class="sk-bar"><div style="width:82%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>Redis / ElastiCache</span><div class="sk-bar"><div style="width:78%"></div></div><span class="sk-lvl">Proficient</span></div>
+            <div class="sk-item"><span>Aurora / RDS</span><div class="sk-bar"><div style="width:85%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>MongoDB / H2</span><div class="sk-bar"><div style="width:75%"></div></div><span class="sk-lvl">Proficient</span></div>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <div class="sk-header">
+            <div class="sk-icon">⚡</div>
+            <h3>Multi-Cloud & Languages</h3>
+          </div>
+          <div class="sk-items">
+            <div class="sk-item"><span>Python / Boto3</span><div class="sk-bar"><div style="width:85%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>Azure AKS / Azure AD</span><div class="sk-bar"><div style="width:78%"></div></div><span class="sk-lvl">Proficient</span></div>
+            <div class="sk-item"><span>GCP Cloud Run / GKE</span><div class="sk-bar"><div style="width:75%"></div></div><span class="sk-lvl">Proficient</span></div>
+            <div class="sk-item"><span>SQL / Bash Scripting</span><div class="sk-bar"><div style="width:85%"></div></div><span class="sk-lvl">Advanced</span></div>
+            <div class="sk-item"><span>JavaScript</span><div class="sk-bar"><div style="width:65%"></div></div><span class="sk-lvl">Proficient</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ EDUCATION ══════════ -->
+  <section id="education">
+    <div class="container">
+      <div class="sec-label">05 — Education</div>
+      <h2 class="sec-heading reveal">Academic<br><em>Foundation</em></h2>
+      <div class="edu-grid">
+
+        <div class="edu-card reveal">
+          <div class="edu-badge">MS</div>
+          <div class="edu-body">
+            <div class="edu-date">Aug 2024 – May 2026</div>
+            <h3>M.S. Cybersecurity Operations</h3>
+            <p class="edu-school">Webster University — George Herbert Walker School of Business & Technology</p>
+            <p class="edu-location">St. Louis, Missouri</p>
+            <div class="edu-research">
+              <span class="edu-res-label">Research Focus:</span>
+              Detecting and Mitigating Insider Threats in AWS Cloud Environments Using Native Security Services and Behavioral Analytics. Covers CloudTrail, Athena, GuardDuty, MITRE ATT&CK for Cloud, UEBA patterns, and preventive IAM controls.
+            </div>
+            <div class="edu-course">
+              <span class="edu-res-label">Key Courses:</span>
+              CSSS-6000 Practical Research in Cybersecurity · Cloud Security Architecture · Digital Forensics · Incident Response
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-card reveal">
+          <div class="edu-badge">BE</div>
+          <div class="edu-body">
+            <div class="edu-date">2016 – 2022</div>
+            <h3>B.E. Computer Engineering</h3>
+            <p class="edu-school">Nepal College of Information Technology (NCIT)</p>
+            <p class="edu-location">Kathmandu, Nepal · Affiliated with Pokhara University</p>
+            <div class="edu-research">
+              <span class="edu-res-label">Foundation:</span>
+              Data Structures & Algorithms · Computer Networks · Operating Systems · Database Management · Software Engineering · Object-Oriented Programming · Digital Systems
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-card cert-card reveal">
+          <div class="edu-badge cert-b">AWS</div>
+          <div class="edu-body">
+            <div class="edu-date">2026</div>
+            <h3>AWS Certifications</h3>
+            <p class="edu-school">Amazon Web Services</p>
+            <div class="certs-list">
+              <div class="cert-item">
+                <svg viewBox="0 0 20 20" width="16" height="16"><path d="M10 1l2.4 4.8L18 6.9l-4 3.9.9 5.5L10 13.8l-4.9 2.5.9-5.5-4-3.9 5.6-1.1z" fill="currentColor"/></svg>
+                <div>
+                  <strong>AWS Certified Solutions Architect – Associate (SAA-C03)</strong>
+                  <span>Multi-tier architecture, VPC design, IAM, high availability, cost optimization</span>
+                </div>
+              </div>
+              <div class="cert-item">
+                <svg viewBox="0 0 20 20" width="16" height="16"><path d="M10 1l2.4 4.8L18 6.9l-4 3.9.9 5.5L10 13.8l-4.9 2.5.9-5.5-4-3.9 5.6-1.1z" fill="currentColor"/></svg>
+                <div>
+                  <strong>AWS Certified Cloud Practitioner (CLF-C02)</strong>
+                  <span>Cloud concepts, AWS services, security, pricing, and support</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CONTACT ══════════ -->
+  <section id="contact" class="sec-alt">
+    <div class="container">
+      <div class="sec-label">06 — Get In Touch</div>
+      <div class="contact-grid">
+        <div class="contact-left">
+          <h2 class="sec-heading contact-h reveal">Let's build<br>something<br><em>remarkable.</em></h2>
+          <p class="body-p reveal">Open to full-time roles, contract work, and collaborations in Java backend development, cloud architecture, and cybersecurity. F-1 OPT — EAD in process, no sponsorship required during OPT period.</p>
+          <div class="avail-pill reveal">
+            <span class="avail-dot-c"></span>
+            Available now · St. Louis, MO · Open to remote
+          </div>
+        </div>
+        <div class="contact-right reveal">
+          <a href="mailto:anjanrimal1783@gmail.com" class="contact-card">
+            <div class="cc-icon">✉</div>
+            <div class="cc-body">
+              <span class="cc-label">Email</span>
+              <span class="cc-val">anjanrimal1783@gmail.com</span>
+            </div>
+            <svg class="cc-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round"/></svg>
+          </a>
+
+          <a href="https://linkedin.com/in/anjanrimal" target="_blank" rel="noopener" class="contact-card">
+            <div class="cc-icon">in</div>
+            <div class="cc-body">
+              <span class="cc-label">LinkedIn</span>
+              <span class="cc-val">linkedin.com/in/anjanrimal</span>
+            </div>
+            <svg class="cc-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round"/></svg>
+          </a>
+          <a href="https://github.com/AnjanRimal" target="_blank" rel="noopener" class="contact-card">
+            <div class="cc-icon">⌥</div>
+            <div class="cc-body">
+              <span class="cc-label">GitHub</span>
+              <span class="cc-val">github.com/AnjanRimal</span>
+            </div>
+            <svg class="cc-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round"/></svg>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-logo">Anjan Rimal</span>
+        <span class="footer-sub">Java · AWS · Security</span>
+      </div>
+      <div class="footer-mid">
+        <a href="https://linkedin.com/in/anjanrimal" target="_blank">LinkedIn</a>
+        <a href="https://github.com/AnjanRimal" target="_blank">GitHub</a>
+        <a href="mailto:anjanrimal1783@gmail.com">Email</a>
+      </div>
+      <div class="footer-right">© 2026 Anjan Rimal · Built from scratch</div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
