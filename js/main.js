@@ -14,9 +14,6 @@
 (function () {
   'use strict';
 
-  /* ─── MARK JS LOADED (enables reveal animations) ─── */
-  document.body.classList.add('js-loaded');
-
   /* ─── CURSOR (ultra-fast, no CSS transition on position) ─── */
   const ring    = document.getElementById('cur-ring');
   const dot     = document.getElementById('cur-dot');
@@ -111,23 +108,16 @@
     });
   }
 
-  /* ─── SCROLL REVEAL (IntersectionObserver) ─── */
+  /* ─── SCROLL REVEAL — content visible by default, subtle animation on scroll ─── */
   const revealObs = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const delay = parseFloat(el.dataset.delay || 0);
-      setTimeout(() => el.classList.add('in'), delay);
-      revealObs.unobserve(el);
+      entry.target.classList.add('in');
+      revealObs.unobserve(entry.target);
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 
-  // Stagger siblings automatically
-  document.querySelectorAll('.reveal').forEach((el, globalIdx) => {
-    const parent = el.parentElement;
-    const siblings = Array.from(parent.querySelectorAll(':scope > .reveal'));
-    const localIdx = siblings.indexOf(el);
-    if (localIdx > 0) el.dataset.delay = localIdx * 90;
+  document.querySelectorAll('.reveal').forEach(el => {
     revealObs.observe(el);
   });
 
@@ -193,59 +183,41 @@
   function initGSAP() {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Hero headline lines stagger in (only animate, don't hide)
-    gsap.from('.h1-line', {
-      y: 80,
-      opacity: 0,
-      duration: 1,
-      stagger: 0.12,
-      ease: 'power4.out',
-      delay: 0.2,
-    });
-    gsap.from('.hero-avail', { opacity: 0, y: 20, duration: 0.7, delay: 0.1 });
-    gsap.from('.hero-roles', { opacity: 0, y: 16, duration: 0.7, delay: 0.45 });
-    gsap.from('.hero-desc',  { opacity: 0, y: 16, duration: 0.7, delay: 0.6 });
-    gsap.from('.hero-metrics', { opacity: 0, y: 16, duration: 0.7, delay: 0.75 });
-    gsap.from('.hero-btns',  { opacity: 0, y: 16, duration: 0.7, delay: 0.9 });
-    gsap.from('.cert-row',   { opacity: 0, y: 12, duration: 0.6, delay: 1.0 });
-    gsap.from('.hero-photo-col', { opacity: 0, x: 40, duration: 1.1, delay: 0.15, ease: 'power3.out' });
-    gsap.from('.badge-float', { opacity: 0, scale: 0.8, duration: 0.7, stagger: 0.15, delay: 0.8, ease: 'back.out(1.4)' });
+    // Hero animations — use fromTo so elements never disappear before JS
+    gsap.fromTo('.h1-line', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1, ease: 'power3.out', delay: 0.1 });
+    gsap.fromTo('.hero-avail',     { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, delay: 0.05 });
+    gsap.fromTo('.hero-roles',     { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, delay: 0.3 });
+    gsap.fromTo('.hero-desc',      { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, delay: 0.4 });
+    gsap.fromTo('.hero-metrics',   { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, delay: 0.5 });
+    gsap.fromTo('.hero-btns',      { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, delay: 0.6 });
+    gsap.fromTo('.cert-row',       { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, delay: 0.7 });
+    gsap.fromTo('.hero-photo-col', { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 1.0, delay: 0.1, ease: 'power3.out' });
+    gsap.fromTo('.badge-float',    { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, stagger: 0.12, delay: 0.5, ease: 'back.out(1.4)' });
 
-    // Exp cards
-    gsap.from('.exp-card', {
-      y: 40, opacity: 0, duration: 0.8, stagger: 0.18, ease: 'power3.out',
-      scrollTrigger: { trigger: '#experience', start: 'top 80%' }
+    // Section animations — fromTo keeps content visible if JS is slow
+    gsap.fromTo('.exp-card',
+      { y: 30, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'power2.out',
+      scrollTrigger: { trigger: '#experience', start: 'top 85%' }
     });
-
-    // Project items slide
-    gsap.from('.proj-item', {
-      x: -30, opacity: 0, duration: 0.65, stagger: 0.12, ease: 'power2.out',
-      scrollTrigger: { trigger: '#projects', start: 'top 80%' }
+    gsap.fromTo('.proj-item',
+      { x: -20, opacity: 0.3 }, { x: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power2.out',
+      scrollTrigger: { trigger: '#projects', start: 'top 85%' }
     });
-
-    // Skill categories
-    gsap.from('.skill-category', {
-      y: 24, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out',
-      scrollTrigger: { trigger: '#skills', start: 'top 80%' }
+    gsap.fromTo('.skill-category',
+      { y: 20, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: 'power2.out',
+      scrollTrigger: { trigger: '#skills', start: 'top 85%' }
     });
-
-    // Edu cards
-    gsap.from('.edu-card', {
-      y: 30, opacity: 0, duration: 0.7, stagger: 0.14, ease: 'power2.out',
-      scrollTrigger: { trigger: '#education', start: 'top 80%' }
+    gsap.fromTo('.edu-card',
+      { y: 20, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.12, ease: 'power2.out',
+      scrollTrigger: { trigger: '#education', start: 'top 85%' }
     });
-
-    // Contact cards
-    gsap.from('.contact-card', {
-      x: 20, opacity: 0, duration: 0.55, stagger: 0.1, ease: 'power2.out',
-      scrollTrigger: { trigger: '#contact', start: 'top 80%' }
+    gsap.fromTo('.contact-card',
+      { x: 16, opacity: 0.3 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: 'power2.out',
+      scrollTrigger: { trigger: '#contact', start: 'top 85%' }
     });
-
-    // Section headings
     document.querySelectorAll('.sec-heading').forEach(el => {
-      gsap.from(el, {
-        y: 50, opacity: 0, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 85%' }
+      gsap.fromTo(el, { y: 30, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' }
       });
     });
 
